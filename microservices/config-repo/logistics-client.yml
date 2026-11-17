@@ -1,4 +1,4 @@
-server:
+﻿server:
   port: 8083
 
 eureka:
@@ -9,8 +9,6 @@ eureka:
 spring:
   cloud:
     openfeign:
-      circuitbreaker:
-        enabled: true
       client:
         config:
           default:
@@ -18,9 +16,6 @@ spring:
             read-timeout: 5000
 
 management:
-  metrics:
-    tags:
-      application: ${spring.application.name}
   endpoints:
     web:
       exposure:
@@ -28,9 +23,12 @@ management:
   endpoint:
     health:
       show-details: always
-  health:
-    circuitbreakers:
-      enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
 
 resilience4j:
   retry:
@@ -52,9 +50,6 @@ resilience4j:
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
-        register-health-indicator: true
-        ignore-exceptions:
-          - io.github.resilience4j.ratelimiter.RequestNotPermitted
   timelimiter:
     instances:
       logisticsService:

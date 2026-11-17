@@ -1,0 +1,26 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: logistics-cqrs
+  datasource:
+    url: jdbc:mysql://localhost:3307/logistics_cqrs_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+axon:
+  axonserver:
+    servers: localhost:8124
+  serializer:
+    events: jackson
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

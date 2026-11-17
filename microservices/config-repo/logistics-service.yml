@@ -1,4 +1,4 @@
-server:
+﻿server:
   port: 8081
 
 eureka:
@@ -19,6 +19,12 @@ spring:
     show-sql: true
 
 management:
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
   metrics:
     tags:
       application: ${spring.application.name}
@@ -27,4 +33,25 @@ management:
       exposure:
         include: "*"
 
-greeting: "Config chargée depuis le Config Server"
+greeting: "Config chargÃ©e depuis le Config Server"
+
+resilience4j:
+  retry:
+    instances:
+      logisticsService:
+        max-attempts: 3
+        wait-duration: 500ms
+  ratelimiter:
+    instances:
+      logisticsService:
+        limit-for-period: 5
+        limit-refresh-period: 1s
+        timeout-duration: 0
+  circuitbreaker:
+    instances:
+      logisticsService:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        register-health-indicator: true
